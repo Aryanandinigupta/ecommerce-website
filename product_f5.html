@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Men's Cotton Casual Shirt</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f5f5f5;
+    }
+
+    .product-container {
+      display: flex;
+      background: white;
+      padding: 20px;
+      gap: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .product-image {
+      flex: 1;
+    }
+
+    .product-image img {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .product-details {
+      flex: 2;
+    }
+
+    .product-details h2 {
+      margin-top: 0;
+    }
+
+    .price {
+      font-size: 24px;
+      color: green;
+      margin: 10px 0;
+    }
+
+    .original-price {
+      text-decoration: line-through;
+      color: #777;
+      margin-left: 10px;
+      font-size: 16px;
+    }
+
+    .discount {
+      color: red;
+      margin-left: 10px;
+    }
+
+    .rating {
+      font-size: 14px;
+      margin: 5px 0;
+      color: #555;
+    }
+
+    .offers {
+      background: #f0f8ff;
+      padding: 10px;
+      margin: 15px 0;
+      border-left: 4px solid #007bff;
+    }
+
+    .product-buttons {
+      margin-top: 20px;
+    }
+
+    .product-buttons button {
+      padding: 10px 20px;
+      margin-right: 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .add-cart {
+      background-color: orange;
+      color: white;
+    }
+
+    .wishlist {
+      background-color: #e91e63;
+      color: white;
+    }
+
+    .specs {
+      margin-top: 30px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .specs h3 {
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table td {
+      padding: 8px;
+      border-bottom: 1px solid #eee;
+    }
+
+    table td:first-child {
+      font-weight: bold;
+      width: 200px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="product-container">
+    <div class="product-image">
+      <img src="img/products/f5.jpg" alt="Men's Cotton Casual Shirt" />
+      <div class="product-buttons">
+        <button class="add-cart" onclick="addToCart()">Add to Cart</button>
+        <button class="wishlist">Wishlist</button>
+      </div>
+    </div>
+
+    <div class="product-details">
+      <h2> Men's Cotton Casual Shirt, Slim Fit, Full Sleeves</h2>
+      <div class="rating">4.5 ★ | 3,210 Ratings & 890 Reviews</div>
+
+      <div class="price">
+        ₹699 
+        <span class="original-price">₹1,299</span>
+        <span class="discount">46% off</span>
+      </div>
+
+      <p>Fabric: 100% Cotton | Fit: Slim Fit</p>
+      <p>Available Sizes: S, M, L, XL, XXL</p>
+
+      <div class="offers">
+        <p><strong>Combo Offer:</strong> Buy 2 or more shirts & get extra ₹100 off</p>
+        <p><strong>Bank Offer:</strong> 10% off on HDFC Bank Cards (T&C)</p>
+        <p><strong>Bank Offer:</strong> ₹50 cashback on PhonePe UPI Trxns. Min Order ₹600 (T&C)</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="specs">
+    <h3>Product Details</h3>
+    <table>
+      <tr>
+        <td>Brand</td><td>Urban Style</td>
+        <td>Fit</td><td>Slim Fit</td>
+        <td>Pattern</td><td>Solid</td>
+      </tr>
+      <tr>
+        <td>Fabric</td><td>Cotton</td>
+        <td>Sleeve</td><td>Full Sleeve</td>
+        <td>Neck</td><td>Collared</td>
+      </tr>
+      <tr>
+        <td>Suitable For</td><td>Men</td>
+        <td>Occasion</td><td>Casual, Office Wear</td>
+        <td>Wash Care</td><td>Machine Wash</td>
+      </tr>
+      <tr>
+        <td>Country of Origin</td><td>India</td>
+        <td>Pack of</td><td>1 Shirt</td>
+        <td>Color</td><td>Navy Blue</td>
+      </tr>
+    </table>
+  </div>
+  <script>
+    function addToCart() {
+      const product = {
+        name: "Men's Abstract Printed Casual Shirt, funckey color",
+        desc: "Comfort Fit, Short Sleeves",
+        price: 699,
+        img: "img/products/f5.jpg",
+        quantity: 1
+      };
+
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const existing = cart.find(p => p.name === product.name);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push(product);
+      }
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+      window.location.href = 'cart.html';
+    }
+  </script>
+
+</body>
+</html>

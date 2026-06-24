@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="placeorder.js"></script>
+  <title>Shopping Cart</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: space-between;
+      padding: 20px;
+      background: #f9f9f9;
+      height: 100vh;
+    }
+
+    .cart-left, .cart-right {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .cart-left {
+      width: 65%;
+    }
+
+    .cart-right {
+      width: 30%;
+      height: fit-content;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .cart-item img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .cart-info {
+      flex: 1;
+      margin-left: 15px;
+    }
+
+    .cart-info h4 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .cart-info p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .cart-actions {
+      font-size: 14px;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .quantity-controls button {
+      padding: 2px 8px;
+      cursor: pointer;
+    }
+
+    .price-summary {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .price-summary div {
+      display: flex;
+      justify-content: space-between;
+      margin: 6px 0;
+    }
+
+    .place-order {
+      width: 100%;
+      padding: 12px;
+      background-color: orange;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="cart-left" id="cart-items">
+    <!-- Product items dynamically inserted -->
+  </div>
+
+  <div class="cart-right">
+    <h3>PRICE DETAILS</h3>
+    <div class="price-summary">
+      <div><span>Price (<span id="item-count">0</span> items):</span> <span id="total-price">₹0</span></div>
+      <div><span>Discount:</span> <span id="discount">– ₹0</span></div>
+      <div><span>Platform Fee:</span> <span>₹4</span></div>
+      <div><span>Handling Fee:</span> <span>₹40</span></div>
+      <div><strong>Total Amount:</strong> <strong id="total-amount">₹44</strong></div>
+    </div>
+    <button class="place-order" onclick="placeorderitem()">PLACE ORDER</button>
+  </div>
+
+
+
+    <!-- Order Popup -->
+<div id="order-popup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+  <div style="background:#fff; width:400px; margin:100px auto; padding:20px; border-radius:10px; position:relative;">
+    <h2>Confirm Your Order</h2>
+
+    <label for="address">Address:</label>
+    <input type="text" id="address" placeholder="Enter your address" style="width:94%; padding:10px; margin-bottom:10px;" required>
+
+    <label>Payment Method:</label><br>
+    <input type="radio" name="payment" id="cod" value="cod" checked>
+    <label for="cod">Cash on Delivery</label><br>
+    <input type="radio" name="payment" id="online" value="online">
+    <label for="online">Online Payment</label>
+
+    <div id="online-options" style="display:none; margin-top:10px;">
+      <label>Select Wallet:</label><br>
+     <label>
+  <input type="radio" name="paymentMethod" value="phonepe">
+ <img src="https://img.icons8.com/color/48/000000/phone-pe.png" alt="PhonePe" width="40" height="40"/>
+
+
+</label>
+
+<label>
+  <input type="radio" name="paymentMethod" value="paytm">
+  <img src="https://img.icons8.com/color/48/paytm.png" alt="Paytm" width="40" />
+</label>
+    </div>
+
+    <button onclick="confirmOrder()" style="width:100%; margin-top:15px; padding:10px; background:orange; color:white; border:none; border-radius:5px; font-weight:bold;">Confirm Order</button>
+    
+    <button onclick="closePopup()" style="position:absolute; top:10px; right:10px; background:red; color:white; border:none; padding:5px 10px; border-radius:5px;">X</button>
+  </div>
+</div>
+
+  <script>
+    const cartContainer = document.getElementById('cart-items');
+    const totalPriceSpan = document.getElementById('total-price');
+    const itemCountSpan = document.getElementById('item-count');
+    const totalAmountSpan = document.getElementById('total-amount');
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+function updateSummary() {
+  let totalItems = 0;
+  let subtotal = 0;
+
+  const checkboxes = document.querySelectorAll('.select-item');
+  const selectedItems = [];
+
+  checkboxes.forEach((checkbox, i) => {
+    if (checkbox.checked) {
+      totalItems += cart[i].quantity;
+      subtotal += cart[i].price * cart[i].quantity;
+      selectedItems.push(cart[i]);  // Add to selected cart
+    }
+  });
+
+  // Update totals
+  itemCountSpan.textContent = totalItems;
+  totalPriceSpan.textContent = `₹${subtotal}`;
+  const total = subtotal + 4 + 40;
+  totalAmountSpan.textContent = `₹${total}`;
+
+  // Store selected items in localStorage
+  localStorage.setItem('selectedCartItems', JSON.stringify(selectedItems));
+}
+
+
+function renderCart() {
+  cartContainer.innerHTML = '';
+
+  cart.forEach((item, index) => {
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `
+      <input type="checkbox" class="select-item" onchange="updateSummary()" checked style="margin-right: 10px;" />
+      <img src="${item.img}" alt="${item.name}">
+      <div class="cart-info">
+        <h4>${item.name}</h4>
+        <p>${item.desc}</p>
+        <div class="quantity-controls">
+          <button onclick="changeQuantity(${index}, -1)">−</button>
+          <span>${item.quantity}</span>
+          <button onclick="changeQuantity(${index}, 1)">+</button>
+        </div>
+        <div class="cart-actions">
+          <button onclick="alert('Saved for later')">Save for later</button>
+          <button onclick="removeItem(${index})">Remove</button>
+        </div>
+      </div>
+      <strong>₹${item.price * item.quantity}</strong>
+    `;
+    cartContainer.appendChild(div);
+  });
+
+  updateSummary();
+}
+
+
+    function changeQuantity(index, delta) {
+      cart[index].quantity += delta;
+      if (cart[index].quantity <= 0) cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    renderCart();
+
+
+     
+   
+  </script>
+</body>
+</html>

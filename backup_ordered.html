@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="placeorder.js"></script>
+  <title>Shopping Cart</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: space-between;
+      padding: 20px;
+      background: #f9f9f9;
+      height: 100vh;
+    }
+
+    .cart-left, .cart-right {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .cart-left {
+      width: 70%;
+    }
+
+    .cart-right {
+      width: 30%;
+      height: fit-content;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .cart-item img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .cart-info {
+      flex: 1;
+      margin-left: 15px;
+    }
+
+    .cart-info h4 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .cart-info p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .cart-actions {
+      font-size: 14px;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .quantity-controls button {
+      padding: 2px 8px;
+      cursor: pointer;
+    }
+
+    .price-summary {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .price-summary div {
+      display: flex;
+      justify-content: space-between;
+      margin: 6px 0;
+    }
+
+    .place-order {
+      width: 100%;
+      padding: 12px;
+      background-color: orange;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  
+        <!-- <h2 style="text-align: center;">Ordered Items</h2> -->
+  <div class="cart-left" id="cart-items">
+    
+    <!-- Product items dynamically inserted -->
+  </div>
+
+
+    
+
+  <script>
+    
+
+      const cartContainer = document.getElementById('cart-items');
+    const totalPriceSpan = document.getElementById('total-price');
+    const itemCountSpan = document.getElementById('item-count');
+    const totalAmountSpan = document.getElementById('total-amount');
+
+  var order_product = JSON.parse(localStorage.getItem('order_cart')) || [];
+
+  
+
+function renderCart() {
+  cartContainer.innerHTML = '';
+
+   order_product.forEach((item, index) => {
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `
+      <img src="${item.img}" alt="${item.name}">
+      <div class="cart-info">
+        <h4>${item.name}</h4>
+        <p>${item.desc}</p>
+      </div>
+      <strong>₹${item.price * item.quantity}</strong>
+    `;
+    cartContainer.appendChild(div);
+  });
+
+}
+
+    renderCart();
+
+
+     
+   
+  </script>
+</body>
+</html>
